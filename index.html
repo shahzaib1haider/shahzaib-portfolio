@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shahzaib Haider — Website, WhatsApp Catalogue &amp; Video Editing | Sheikhupura</title>
+<meta name="description" content="Shahzaib Haider, Sheikhupura. Menu websites for restaurants, WhatsApp catalogue packs for shops, business websites, WooCommerce stores and reel editing. Free demo first, then work.">
+<style>
+  :root{
+    --bg:#0b0e14;
+    --surface:#121722;
+    --surface-2:#171e2e;
+    --text:#f2f4f8;
+    --muted:#a7b0c2;
+    --accent:#25d366;
+    --accent-dark:#128c4b;
+    --orange:#ff6a00;
+    --border:#232c42;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.55;
+    padding-bottom:84px;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+
+  /* Header */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,14,20,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
+  .logo{font-weight:800;font-size:1.05rem;letter-spacing:.2px}
+  .logo span{color:var(--accent)}
+  .nav-links{display:none;gap:20px;font-size:.95rem;color:var(--muted)}
+  .nav-links a:hover{color:var(--text)}
+  .nav-cta{
+    background:var(--accent);color:#062b16;font-weight:700;
+    padding:9px 16px;border-radius:999px;font-size:.92rem;white-space:nowrap;
+  }
+  @media(min-width:760px){.nav-links{display:flex}}
+
+  /* Hero */
+  .hero{padding:52px 0 40px;text-align:left}
+  .badge{
+    display:inline-block;border:1px solid var(--border);background:var(--surface);
+    color:var(--muted);border-radius:999px;padding:6px 14px;font-size:.85rem;margin-bottom:18px;
+  }
+  .badge b{color:var(--accent)}
+  h1{font-size:2.15rem;line-height:1.15;font-weight:850;letter-spacing:-.5px}
+  h1 .hl{color:var(--accent)}
+  .hero p.lead{color:var(--muted);font-size:1.08rem;margin:18px 0 26px;max-width:640px}
+  .hero-btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{
+    display:inline-block;padding:14px 24px;border-radius:999px;font-weight:750;font-size:1rem;
+  }
+  .btn-wa{background:var(--accent);color:#062b16}
+  .btn-wa:active{background:var(--accent-dark);color:#fff}
+  .btn-ghost{border:1px solid var(--border);background:var(--surface);color:var(--text)}
+  .hero-note{margin-top:18px;color:var(--muted);font-size:.92rem}
+  .hero-note b{color:var(--text)}
+  @media(min-width:760px){h1{font-size:3rem}.hero{padding:76px 0 56px}}
+
+  /* Sections */
+  section{padding:44px 0}
+  section.alt{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+  .kicker{color:var(--orange);font-weight:750;font-size:.85rem;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:8px}
+  h2{font-size:1.65rem;font-weight:820;letter-spacing:-.3px;margin-bottom:10px}
+  .section-sub{color:var(--muted);max-width:640px;margin-bottom:28px}
+
+  /* Cards */
+  .grid{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:960px){.grid.cols-3{grid-template-columns:1fr 1fr 1fr}}
+  .card{
+    background:var(--surface-2);border:1px solid var(--border);
+    border-radius:var(--radius);padding:22px;
+  }
+  section.alt .card{background:var(--bg)}
+  .card .icon{font-size:1.7rem;margin-bottom:12px}
+  .card h3{font-size:1.12rem;font-weight:780;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:.96rem}
+
+  /* Packages */
+  .price-card{display:flex;flex-direction:column}
+  .price-card.featured{border-color:var(--accent);position:relative}
+  .tag{
+    position:absolute;top:-12px;right:16px;background:var(--accent);color:#062b16;
+    font-size:.75rem;font-weight:800;padding:4px 12px;border-radius:999px;
+  }
+  .price{font-size:1.9rem;font-weight:850;margin:10px 0 2px}
+  .price small{font-size:.95rem;color:var(--muted);font-weight:600}
+  .price-card ul{list-style:none;margin:16px 0 22px;flex:1}
+  .price-card li{color:var(--muted);font-size:.95rem;padding:5px 0 5px 26px;position:relative}
+  .price-card li::before{content:"✓";position:absolute;left:2px;color:var(--accent);font-weight:800}
+  .price-card .btn{text-align:center}
+
+  /* Projects */
+  .project-label{
+    display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.8px;
+    padding:4px 10px;border-radius:999px;margin-bottom:12px;
+    background:#2a2113;color:#ffb020;border:1px solid #4a3a17;
+  }
+  .project-label.live{background:#0e2b1a;color:var(--accent);border-color:#17452a}
+  .card a.link{color:var(--accent);font-weight:700;font-size:.95rem;display:inline-block;margin-top:14px;word-break:break-all}
+
+  /* Experience & Skills */
+  .exp-list{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:760px){.exp-list{grid-template-columns:1fr 1fr}}
+  .exp{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+  section.alt .exp{background:var(--bg)}
+  .exp h3{font-size:1.08rem;font-weight:780;margin-bottom:8px}
+  .exp p{color:var(--muted);font-size:.96rem}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{
+    border:1px solid var(--border);background:var(--surface-2);color:var(--text);
+    border-radius:999px;padding:9px 16px;font-size:.93rem;font-weight:650;
+  }
+  .chip.hot{border-color:var(--accent);color:var(--accent)}
+
+  /* Process */
+  .steps{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:760px){.steps{grid-template-columns:repeat(4,1fr)}}
+  .step{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+  .step .num{
+    width:38px;height:38px;border-radius:50%;background:var(--accent);color:#062b16;
+    display:flex;align-items:center;justify-content:center;font-weight:850;font-size:1.05rem;margin-bottom:14px;
+  }
+  .step h3{font-size:1.05rem;margin-bottom:6px}
+  .step p{color:var(--muted);font-size:.94rem}
+
+  /* Contact */
+  .contact-box{
+    background:var(--surface-2);border:1px solid var(--border);border-radius:20px;
+    padding:30px 24px;text-align:center;
+  }
+  .contact-box h2{margin-bottom:8px}
+  .contact-box p{color:var(--muted);max-width:520px;margin:0 auto 24px}
+  .contact-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .contact-detail{margin-top:20px;color:var(--muted);font-size:.95rem}
+  .contact-detail a{color:var(--accent);font-weight:650}
+
+  footer{padding:30px 0 10px;color:var(--muted);font-size:.9rem;text-align:center;border-top:1px solid var(--border)}
+
+  /* Sticky WhatsApp */
+  .sticky-wa{
+    position:fixed;left:14px;right:14px;bottom:14px;z-index:60;
+    background:var(--accent);color:#062b16;font-weight:820;font-size:1.02rem;
+    text-align:center;padding:16px;border-radius:999px;
+    box-shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+  @media(min-width:760px){
+    .sticky-wa{left:auto;right:24px;bottom:24px;padding:15px 28px}
+    body{padding-bottom:0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">Shahzaib<span>.</span>Haider</div>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#packages">Packages</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="https://wa.me/923462603292?text=Hello%20Shahzaib%2C%20I%20would%20like%20to%20talk%20about%20a%20website%20or%20catalogue%20for%20my%20shop%2Frestaurant." target="_blank" rel="noopener">Chat on WhatsApp</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <div class="wrap hero">
+    <div class="badge">📍 Sheikhupura, Stadium Side &nbsp;·&nbsp; <b>Free demo first, then work</b></div>
+    <h1>Bring your shop or restaurant <span class="hl">online</span> — with a menu website, WhatsApp catalogue and reels.</h1>
+    <p class="lead">Hello, I am <b>Shahzaib Haider</b>. I build menu websites, WhatsApp catalogue packs, online stores and video reels for small shops and restaurants — so customers can see your prices clearly and orders come straight to your WhatsApp.</p>
+    <div class="hero-btns">
+      <a class="btn btn-wa" href="https://wa.me/923462603292?text=Hello%20Shahzaib%2C%20I%20would%20like%20a%20free%20demo%20for%20my%20shop%2Frestaurant." target="_blank" rel="noopener">💬 Get a Free Demo</a>
+      <a class="btn btn-ghost" href="#packages">View Packages</a>
+    </div>
+    <p class="hero-note">No advance up front. <b>If you like the demo, 50% advance — the rest on delivery.</b></p>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services" class="alt">
+    <div class="wrap">
+      <div class="kicker">Services</div>
+      <h2>What I build</h2>
+      <p class="section-sub">Every service starts with a free demo or sample. We only move forward if you like it.</p>
+      <div class="grid cols-3">
+        <div class="card">
+          <div class="icon">🍔</div>
+          <h3>Restaurant Menu Website</h3>
+          <p>Your full menu with prices on one page. Customers pick an item and the order comes straight to your WhatsApp. A QR code for your tables or counter is included.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🛍️</div>
+          <h3>WhatsApp Catalogue Pack</h3>
+          <p>A clean catalogue of your products and prices that you can send to customers or resellers in one link. Price list in PDF and Excel included.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🌐</div>
+          <h3>Business Website</h3>
+          <p>Your own shop or business website — services, photos, location map, timings and a WhatsApp button. Works cleanly on mobile.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🛒</div>
+          <h3>WooCommerce Online Store</h3>
+          <p>A complete online store with products, cart and checkout. COD and Easypaisa/JazzCash payment instructions shown at checkout.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🎬</div>
+          <h3>Reel / Video Editing</h3>
+          <p>Short reels for shops and restaurants — captions, prices and your WhatsApp number on screen, so viewers think about ordering.</p>
+        </div>
+        <div class="card">
+          <div class="icon">📍</div>
+          <h3>Google Business Profile Setup</h3>
+          <p>A clean, complete Google Maps profile for your shop — name, timings, photos and number. The profile always stays yours; I only help with the setup.</p>
+        </div>
+        <div class="card">
+          <div class="icon">📊</div>
+          <h3>Data Entry &amp; Excel Work</h3>
+          <p>Data entry, web research, Excel/Google Sheets cleaning and formatting, and PDF to Word/Excel conversion. I offer the same services on Fiverr.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section id="packages">
+    <div class="wrap">
+      <div class="kicker">Packages</div>
+      <h2>Clear prices, no hidden charges</h2>
+      <p class="section-sub">Your domain and hosting are always in your own name and paid by you separately — I will guide you through it. My fee is only for the work.</p>
+      <div class="grid cols-3">
+
+        <div class="card price-card">
+          <h3>WhatsApp Catalogue Pack</h3>
+          <div class="price">Rs 4,999</div>
+          <ul>
+            <li>30 products with prices</li>
+            <li>WhatsApp catalogue text ready to use</li>
+            <li>PDF price list + Excel list</li>
+            <li>Delivery: within 1 day</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://wa.me/923462603292?text=Hello%2C%20I%20would%20like%20a%20free%20sample%20of%20the%20WhatsApp%20Catalogue%20Pack%20%28Rs%204%2C999%29." target="_blank" rel="noopener">Get a Free Sample</a>
+        </div>
+
+        <div class="card price-card">
+          <h3>Catalogue Landing Page</h3>
+          <div class="price">Rs 7,999</div>
+          <ul>
+            <li>One page, 20 products with prices</li>
+            <li>WhatsApp order button</li>
+            <li>Shop information and location</li>
+            <li>Delivery: 2 days</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://wa.me/923462603292?text=Hello%2C%20I%20would%20like%20a%20free%20demo%20of%20the%20Catalogue%20Landing%20Page%20%28Rs%207%2C999%29." target="_blank" rel="noopener">Get a Free Demo</a>
+        </div>
+
+        <div class="card price-card featured">
+          <div class="tag">FOR RESTAURANTS</div>
+          <h3>Menu / Business Website</h3>
+          <div class="price">Rs 14,999</div>
+          <ul>
+            <li>Menu or 5 pages, with prices</li>
+            <li>WhatsApp order button + QR code</li>
+            <li>Google Map, timings, delivery information</li>
+            <li>Mobile-friendly, delivery: 3–4 days</li>
+          </ul>
+          <a class="btn btn-wa" href="https://wa.me/923462603292?text=Hello%2C%20I%20would%20like%20a%20free%20demo%20of%20the%20Menu%20/%20Business%20Website%20%28Rs%2014%2C999%29." target="_blank" rel="noopener">Get a Free Demo</a>
+        </div>
+
+        <div class="card price-card">
+          <h3>WooCommerce Online Store</h3>
+          <div class="price">Rs 24,999</div>
+          <ul>
+            <li>20 products, cart and checkout</li>
+            <li>COD + Easypaisa/JazzCash instructions</li>
+            <li>WhatsApp ordering option included</li>
+            <li>Delivery: 4–5 days</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://wa.me/923462603292?text=Hello%2C%20I%20would%20like%20to%20talk%20about%20the%20WooCommerce%20Online%20Store%20%28Rs%2024%2C999%29." target="_blank" rel="noopener">Let's Talk</a>
+        </div>
+
+        <div class="card price-card">
+          <h3>First Reel</h3>
+          <div class="price">Rs 999</div>
+          <ul>
+            <li>One edited reel with captions</li>
+            <li>Prices and WhatsApp number on screen</li>
+            <li>Free sample style shown first</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://wa.me/923462603292?text=Hello%2C%20I%20would%20like%20to%20see%20a%20sample%20style%20for%20the%20first%20reel%20%28Rs%20999%29." target="_blank" rel="noopener">See a Sample</a>
+        </div>
+
+        <div class="card price-card">
+          <h3>10 Reels Pack</h3>
+          <div class="price">Rs 7,999</div>
+          <ul>
+            <li>10 edited reels with captions</li>
+            <li>Prices + WhatsApp number in every reel</li>
+            <li>A full month of content ready</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://wa.me/923462603292?text=Hello%2C%20I%20would%20like%20to%20talk%20about%20the%2010%20Reels%20Pack%20%28Rs%207%2C999%29." target="_blank" rel="noopener">Let's Talk</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="alt">
+    <div class="wrap">
+      <div class="kicker">Projects</div>
+      <h2>My work — honestly labelled</h2>
+      <p class="section-sub">These are my own stores and live services — I am not presenting them as client work. They are here so you can judge the quality.</p>
+      <div class="grid">
+
+        <div class="card">
+          <span class="project-label live">LIVE — MY OWN STORE</span>
+          <h3>TickTunes — Online Store</h3>
+          <p>My own WordPress/WooCommerce store for watches, earbuds and sunglasses. I set up the products, categories, prices, checkout and all pages myself.</p>
+          <a class="link" href="https://ticktunes.gt.tc" target="_blank" rel="noopener">ticktunes.gt.tc →</a>
+        </div>
+
+        <div class="card">
+          <span class="project-label">TEST STORE — MY OWN</span>
+          <h3>ThreadNest — Clothing &amp; Sportswear Store</h3>
+          <p>My test store built on WordPress/WooCommerce for premium outfits and sports outfits. The complete store setup is my own work.</p>
+        </div>
+
+        <div class="card">
+          <span class="project-label live">FIVERR SELLER</span>
+          <h3>Fiverr — Data Entry &amp; Excel Services</h3>
+          <p>I have 4 live gigs on Fiverr: data entry, PDF to Word/Excel conversion, web research, and Excel cleaning/formatting.</p>
+          <a class="link" href="https://www.fiverr.com/shahzaib1haider" target="_blank" rel="noopener">fiverr.com/shahzaib1haider →</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="kicker">Experience</div>
+      <h2>Practical experience</h2>
+      <p class="section-sub">Honest, hands-on experience — my own stores and live services. No inflated claims.</p>
+      <div class="exp-list">
+        <div class="exp">
+          <h3>🛒 WordPress / WooCommerce Stores</h3>
+          <p>Built and manage my own online stores — TickTunes (live) and ThreadNest (test store) — including products, categories, prices, checkout and store pages.</p>
+        </div>
+        <div class="exp">
+          <h3>🍔 Restaurant Menu Websites</h3>
+          <p>Mobile menu pages with prices and WhatsApp ordering — customers see the full menu clearly and orders come straight to the restaurant's WhatsApp.</p>
+        </div>
+        <div class="exp">
+          <h3>🤖 AI-Assisted Development (Vibe Coding)</h3>
+          <p>I build websites and landing pages fast using modern AI tools, then check every detail manually — prices, links, text and layout — before delivery. Speed with accuracy.</p>
+        </div>
+        <div class="exp">
+          <h3>📊 Fiverr Seller — 4 Live Gigs</h3>
+          <p>Live gigs on Fiverr for data entry, PDF to Word/Excel conversion, web research, and Excel cleaning/formatting.</p>
+        </div>
+        <div class="exp">
+          <h3>🎬 Video &amp; Reel Editing</h3>
+          <p>Editing short reels in CapCut with captions, prices and WhatsApp number on screen for shops and restaurants.</p>
+        </div>
+        <div class="exp">
+          <h3>💬 WhatsApp Business Setup</h3>
+          <p>Setting up WhatsApp Business profiles and product catalogues for small shops, with clean price lists customers can order from.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="alt">
+    <div class="wrap">
+      <div class="kicker">Skills</div>
+      <h2>Skills</h2>
+      <p class="section-sub">The tools and skills I use every day to build, design and deliver.</p>
+      <div class="chips">
+        <span class="chip hot">Vibe Coding (AI-Assisted Web Development)</span>
+        <span class="chip">HTML &amp; CSS</span>
+        <span class="chip">WordPress</span>
+        <span class="chip">WooCommerce</span>
+        <span class="chip">Landing Pages</span>
+        <span class="chip">WhatsApp Business</span>
+        <span class="chip">Google Business Profile</span>
+        <span class="chip">Canva Design</span>
+        <span class="chip">CapCut Video Editing</span>
+        <span class="chip">Excel &amp; Google Sheets</span>
+        <span class="chip">Web Research</span>
+        <span class="chip">Data Entry</span>
+        <span class="chip">PDF to Word/Excel</span>
+        <span class="chip">Social Media Content</span>
+        <span class="chip hot">AI Tools for Design &amp; Content</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="wrap">
+      <div class="kicker">Process</div>
+      <h2>How it works</h2>
+      <p class="section-sub">A clear, simple process — demo first, payment after.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <h3>Chat on WhatsApp</h3>
+          <p>You send your shop or restaurant details — your menu or products and prices.</p>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <h3>Free demo</h3>
+          <p>I build a demo for you and send it over. No charges — it is just for you to see.</p>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <h3>50% advance</h3>
+          <p>Once you approve the demo and we agree the scope and price in chat, you pay 50% advance via Easypaisa/JazzCash.</p>
+        </div>
+        <div class="step">
+          <div class="num">4</div>
+          <h3>Delivery + balance</h3>
+          <p>I deliver the complete work, and the remaining 50% is paid on delivery. The website stays in your own name.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="alt">
+    <div class="wrap">
+      <div class="contact-box">
+        <div class="kicker">Contact</div>
+        <h2>Message me for a free demo</h2>
+        <p>Send your shop or restaurant name with your menu or products. I will build a demo and send it to you — if you like it, we move forward; if not, no problem.</p>
+        <div class="contact-btns">
+          <a class="btn btn-wa" href="https://wa.me/923462603292?text=Hello%20Shahzaib%2C%20I%20would%20like%20a%20free%20demo%20for%20my%20shop%2Frestaurant." target="_blank" rel="noopener">💬 WhatsApp: 0346-2603292</a>
+          <a class="btn btn-ghost" href="mailto:bytemarketo@gmail.com">✉️ Send an Email</a>
+        </div>
+        <p class="contact-detail">
+          📍 Stadium side, Sheikhupura, Pakistan<br>
+          Email: <a href="mailto:bytemarketo@gmail.com">bytemarketo@gmail.com</a> ·
+          Fiverr: <a href="https://www.fiverr.com/shahzaib1haider" target="_blank" rel="noopener">fiverr.com/shahzaib1haider</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    © 2026 Shahzaib Haider — Sheikhupura, Pakistan<br>
+    Free demo first, then work.
+  </div>
+</footer>
+
+<a class="sticky-wa" href="https://wa.me/923462603292?text=Hello%20Shahzaib%2C%20I%20would%20like%20a%20free%20demo%20for%20my%20shop%2Frestaurant." target="_blank" rel="noopener">💬 Get a Free Demo on WhatsApp</a>
+
+</body>
+</html>
